@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">Admin Dashboard</h2>
+
+        <!-- Flash Messages 
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}-->
+
+        <h3>Pending Shopkeepers</h3>
+        {% if shopkeepers %}
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Aadhar Number</th>
+                    <th>Address</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for shopkeeper in shopkeepers %}
+                <tr>
+                    <td>{{ shopkeeper.id }}</td>
+                    <td>{{ shopkeeper.name }}</td>
+                    <td>{{ shopkeeper.email }}</td>
+                    <td>{{ shopkeeper.phone }}</td>
+                    <td>{{ shopkeeper.aadhar_number }}</td>
+                    <td>{{ shopkeeper.address }}</td>
+                    <td>
+                        <form action="{{ url_for('approve_shopkeeper', shopkeeper_id=shopkeeper.id) }}" method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                        </form>
+                        <form action="{{ url_for('reject_shopkeeper', shopkeeper_id=shopkeeper.id) }}" method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No shopkeepers pending approval.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

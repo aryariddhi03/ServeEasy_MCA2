@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>ServeEasy - Home</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        .btn {
+            display: block;
+            width: 80%;
+            padding: 12px;
+            margin: 10px auto;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+        }
+        .customer { background-color: #4CAF50; }  /* Green */
+        .shopkeeper { background-color: #2196F3; } /* Blue */
+        .admin { background-color: #d32f2f; } /* Red */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to ServeEasy</h1>
+        <p>Your platform to connect customers with trusted service providers.</p>
+        
+        <h2>Are you a Customer?</h2>
+        <a href="{{ url_for('customer_register') }}" class="btn customer">Register as Customer</a>
+        <a href="{{ url_for('customer_login') }}" class="btn customer">Login as Customer</a>
+
+        <h2>Are you a Shopkeeper?</h2>
+        <a href="{{ url_for('shopkeeper_register') }}" class="btn shopkeeper">Register as Shopkeeper</a>
+        <a href="{{ url_for('shopkeeper_login') }}" class="btn shopkeeper">Login as Shopkeeper</a>
+
+        <hr> <!-- Separator for better visibility -->
+
+        <h2>Admin Access</h2>
+        <a href="{{ url_for('admin_login') }}" class="btn admin">Admin Login</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">Available Services</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="row">
+            {% for service in services %}
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ service.name }}</h5>
+                        <p class="card-text">{{ service.description }}</p>
+                        <p class="card-text"><strong>Price:</strong> ${{ service.price }}</p>
+                        <p class="card-text"><strong>Shop:</strong> {{ service.shopkeeper.name }}</p>
+                        <p class="card-text"><strong>Contact:</strong> {{ service.shopkeeper.phone }}</p>
+                        <form action="{{ url_for('send_request', service_id=service.id) }}" method="POST">
+                            <button type="submit" class="btn btn-primary">Request Service</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <h3 class="mt-5">Your Service Requests</h3>
+        {% if requests %}
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Service Name</th>
+                    <th>Status</th>
+                    <th>Comment</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for request in requests %}
+                <tr>
+                    <td>{{ request.id }}</td>
+                    <td>{{ request.service.name }}</td>
+                    <td>{{ request.status }}</td>
+                    <td>{{ request.comment }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No requests made yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
